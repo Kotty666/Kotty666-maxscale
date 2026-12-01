@@ -29,7 +29,7 @@ maxscale::config_mode: '0644'
 maxscale::manage_dirs: true
 maxscale::log_dir: '/var/log/maxscale'
 maxscale::data_dir: '/var/lib/maxscale'
-maxscale::cache_dir: '/var/cache/maxscale'
+maxscale::cache_dir: null
 maxscale::pid_dir: '/var/run/maxscale'
 
 # System user/group

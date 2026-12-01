@@ -16,7 +16,7 @@ class maxscale::config {
       $maxscale::data_dir,
       $maxscale::cache_dir,
       $maxscale::pid_dir,
-    ]
+    ].delete_undef_values()
 
     $managed_dirs.each |String $dir| {
       file { $dir:
@@ -62,11 +62,15 @@ class maxscale::config {
   $default_global = {
     'logdir'   => $maxscale::log_dir,
     'datadir'  => $maxscale::data_dir,
-    'cachedir' => $maxscale::cache_dir,
     'piddir'   => $maxscale::pid_dir,
   }
 
-  $merged_global_options = $default_global + $maxscale::global_options
+  $global_cache_dir = $maxscale::cache_dir ? {
+    undef   => {},
+    default => { 'cachedir' => $maxscale::cache_dir },
+  }
+
+  $merged_global_options = $default_global + $global_cache_dir + $maxscale::global_options
 
   # Create the main configuration file using EPP template
   file { $config_path:
