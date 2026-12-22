@@ -87,6 +87,7 @@
 #
 # @param cache_dir
 #   Directory for MaxScale cache files.
+#   Invalid parameter for 25.10+
 #
 # @param pid_dir
 #   Directory for MaxScale PID files.
@@ -186,7 +187,7 @@ class maxscale (
   Boolean                       $manage_dirs,
   Stdlib::Absolutepath          $log_dir,
   Stdlib::Absolutepath          $data_dir,
-  Stdlib::Absolutepath          $cache_dir,
+  Optional[Stdlib::Absolutepath] $cache_dir,
   Stdlib::Absolutepath          $pid_dir,
 
   # System user/group
